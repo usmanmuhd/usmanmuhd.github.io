@@ -97,7 +97,7 @@ footer .go a:hover{background:#f7f8f5;border-color:#f7f8f5}
   .step>div::before{content:"";position:absolute;inset:calc(var(--cut,45%) - 26px) calc(-1*var(--pad)) 0;z-index:-1;background:linear-gradient(#0000,var(--panel) 40px);opacity:1!important;transform:none!important}
   .step>div:not(.on)::before{opacity:0!important}
   h1{font-size:clamp(32px,9.3vw,62px);line-height:1}.step.hero p{margin-top:16px}
-  .step p{margin-top:12px;font-size:16px;line-height:1.48}.step h2{font-size:33px}.step .chips{margin-top:14px}.go{margin-top:20px!important}
+  .step p{margin-top:12px;font-size:16px;line-height:1.48}.step h2{font-size:33px}.step .chips{margin-top:14px}.go{margin-top:20px!important;gap:8px}.go a{padding:0 17px}
   .step .fig b{font-size:54px}.pin{font-size:13px}.pin.extra{display:none}
   .past,.work{grid-template-columns:minmax(0,1fr)}
 }
