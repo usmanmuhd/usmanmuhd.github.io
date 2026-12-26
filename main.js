@@ -16,12 +16,12 @@ if (motion) {
       (function f(t) { const k = clamp((t - t0) / 1500); b.textContent = Math.round(n * (1 - (1 - k) ** 4)) + (b.dataset.s || ''); if (k < 1) requestAnimationFrame(f) })(t0);
     }
   }), { threshold: .15 });
-  $$('main>section h2,article,.jobs li,dl>div,footer>*').forEach(e => { e.classList.add('rv'); if (e.matches('.jobs li,dl>div')) e.style.setProperty('--d', [...e.parentNode.children].indexOf(e) % 4); seen.observe(e) });
+  $$('main>section h2,article,.note,.jobs li,dl>div,footer>*').forEach(e => { e.classList.add('rv'); if (e.matches('.jobs li,dl>div')) e.style.setProperty('--d', [...e.parentNode.children].indexOf(e) % 4); seen.observe(e) });
   const say = $('.words'); say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
 }
 const words = $$('.words span');
 
-/* ---------- Scene: a circuit board, narrowed down to one faulty part ---------- */
+/* ---------- Scene: one circuit board, behaving differently for each project ---------- */
 const canvas = $('canvas'), steps = $$('.step'), scene = $('.scene');
 const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
 let draw = () => {};
@@ -52,13 +52,18 @@ if (gl) {
 
   const vs = `#version 300 es
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 a; layout(location=3) in vec4 b;
-  uniform mat4 V, P; uniform vec2 shift; uniform float intro, narrow, lift, glow;
-  out vec3 N, W; out vec2 uv; out vec4 info; out vec2 size; out float off;
+  uniform mat4 V, P; uniform vec2 shift; uniform float intro, narrow, lift, glow, build, grow;
+  out vec3 N, W; out vec2 uv; out vec4 info; out vec2 size; out float off, fresh;
   void main(){
     N=n; uv=p.xz+.5; size=a.zw;
     off = b.w<.5 ? smoothstep(b.y-.1,b.y,narrow) : 0.;
     float t = clamp(intro*2.1 - (length(a.xy)/26.+b.z*.35),0.,1.), e = 1.-pow(1.-t,4.);
     float h = b.x*mix(1.,.3,off);
+    // Quality Portal: twelve modules rise one at a time from a shared base
+    vec2 m = clamp(floor((a.xy+vec2(22.,15.))/vec2(11.,10.)),vec2(0.),vec2(3.,2.));
+    float turn = mod((m.x+4.*m.y)*5.,12.)/12.*.86, up = smoothstep(turn,turn+.13,grow);
+    fresh = b.w>1.5 ? 0. : build*up*(1.-.65*smoothstep(turn+.13,turn+.4,grow));
+    if(b.w<1.5) h *= mix(1.,mix(.1,1.5,up),build);
     vec3 q = vec3(p.x*a.z, (p.y+.5)*h, p.z*a.w);
     if(b.w>1.5) q.y -= b.x; else { q *= smoothstep(0.,.12,t); q.y += (1.-e)*13.; }
     if(b.w>.5&&b.w<1.5) q.y += lift*3.2;
@@ -66,8 +71,8 @@ if (gl) {
     gl_Position = P*V*vec4(W,1.); gl_Position.xy += shift*gl_Position.w;
   }`;
   const fs = `#version 300 es
-  precision highp float; in vec3 N, W; in vec2 uv; in vec4 info; in vec2 size; in float off; out vec4 o;
-  uniform vec3 eye; uniform vec2 fault; uniform float time, glow, sweep, sweepX, lift, far;
+  precision highp float; in vec3 N, W; in vec2 uv; in vec4 info; in vec2 size; in float off, fresh; out vec4 o;
+  uniform vec3 eye; uniform vec2 fault; uniform float time, glow, sweep, sweepX, lift, far, search, reach, spread;
   const vec3 deep=vec3(.0235,.133,.18), hot=vec3(1.,.31,.33);
   void main(){
     vec3 L=normalize(vec3(-.55,.9,.35)), E=normalize(eye-W), H=normalize(L+E);
@@ -91,6 +96,17 @@ if (gl) {
       if(k>.5) c=mix(c, hot*(1.+.18*sin(time*2.6)), glow);
       else { c+=hot*glow*exp(-df*df*.05)*.35; c=mix(c, vec3(.03,.15,.195), off*.93); s*=1.-off; }
     }
+    vec3 cool=vec3(.5,.88,1.);
+    c+=cool*fresh*.3*(N.y>.5?1.:.45);
+    if(k<1.5){ // search: a few records match reliably, many only flicker
+      float v=info.y, live=v>.92?1.:v>.68?pow(.5+.5*sin(time*(.8+v*2.)+v*80.),4.)*.8:0.;
+      c=mix(c,c*.42+cool*live*.85,search);
+    }
+    if(spread>0.){ // deployment: light spreads out from a point inside each factory
+      float q=min(min(min(length(W.xz-vec2(-14.,-8.)),length(W.xz-vec2(13.,-9.))),min(length(W.xz-vec2(-2.,4.)),length(W.xz-vec2(16.,9.)))),length(W.xz-vec2(-17.,10.)));
+      float R=reach*19., pulse=fract(time*.22), lit=1.-smoothstep(R-2.,R+.4,q), ring=exp(-pow(q-R,2.)*.6)*(1.-reach)+exp(-pow(q-pulse*15.,2.)*.5)*(1.-pulse)*.5*lit;
+      c=mix(c,c*.5+cool*(lit*.17+ring*.7+exp(-q*q*.8)*.6)*(k>1.5?.55:1.),spread);
+    }
     float x=W.x-sweepX; c+=vec3(.45,.85,1.)*sweep*(exp(-x*x*.9)*.75+exp(-max(-x,0.)*.22)*step(x,0.)*.16)*(k>1.5?.35:1.);
     vec3 r=c*(.34+.86*d)+s*vec3(.75,.93,1.)*.4;
     if(k>.5&&k<1.5) r=mix(r,c*(.72+.4*d),glow);
@@ -100,29 +116,34 @@ if (gl) {
   const prog = gl.createProgram();
   for (const [t, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s) }
   gl.linkProgram(prog); gl.useProgram(prog);
-  const U = n => gl.getUniformLocation(prog, n), u = Object.fromEntries(['V', 'P', 'shift', 'intro', 'narrow', 'lift', 'glow', 'eye', 'fault', 'time', 'sweep', 'sweepX', 'far'].map(n => [n, U(n)]));
+  const U = n => gl.getUniformLocation(prog, n), u = Object.fromEntries(['V', 'P', 'shift', 'intro', 'narrow', 'lift', 'glow', 'eye', 'fault', 'time', 'sweep', 'sweepX', 'far', 'build', 'grow', 'search', 'reach', 'spread'].map(n => [n, U(n)]));
   const attr = (data, list, stride, div) => { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW); for (const [i, n, o] of list) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride * 4, o * 4); gl.vertexAttribDivisor(i, div) } };
   attr(cube, [[0, 3, 0], [1, 3, 3]], 6, 0); attr(parts, [[2, 4, 0], [3, 4, 4]], 8, 1);
   gl.enable(gl.DEPTH_TEST); gl.clearColor(.0235, .133, .18, 1);
   const fx = F.x + F.w / 2 - W / 2, fz = F.z + F.d / 2 - D / 2;
   gl.uniform2f(u.fault, fx, fz);
 
-  /* Camera for each step: yaw, pitch, distance, target x, target z, fault glow, sweep, lift */
-  const cams = [[-.62, .62, 66, 1, 0, 1, 0, 0], [-.25, .85, 70, 0, 0, 0, 0, 0], [.4, .68, 62, 0, 1, 0, 1, 0], [.12, 1.05, 60, 2, 0, 0, 0, 0], [-.5, .5, 25, fx, fz, 1, 0, 1]];
+  /* Camera for each step: yaw, pitch, distance, target x, target z. The workflow ends close to the fault. */
+  const cams = [[-.62, .62, 66, 1, 0], [.12, 1.02, 61, 2, 0], [.5, .6, 64, 0, 0], [-.3, .82, 66, 0, 0], [.35, .9, 68, 0, 0]], close = [-.42, .56, 30, fx, fz];
   const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0), unit = a => { const l = Math.hypot(...a); return a.map(v => v / l) }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
-  draw = (at, narrow, intro, time, mx, my) => {
+  draw = (at, p, intro, time, mx, my) => {
+    const near = i => ease(clamp(1 - Math.abs(at - i))), leave = 1 - ease(clamp(at - 1));
+    const narrow = clamp(p[1] / .7) * leave, held = ease(clamp((p[1] - .74) / .26)), lift = held * leave;
     const small = innerWidth <= 820, dpr = Math.min(devicePixelRatio || 1, 1.75), w = canvas.clientWidth * dpr | 0, h = canvas.clientHeight * dpr | 0;
     if (canvas.width != w || canvas.height != h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h) }
-    const i = Math.min(3, at | 0), c = cams[i].map((v, j) => mix(v, cams[i + 1][j], ease(clamp(at - i))));
+    const cam = i => i == 1 ? cams[1].map((v, j) => mix(v, close[j], held)) : cams[i];
+    const i = Math.min(3, at | 0), to = cam(i + 1), c = cam(i).map((v, j) => mix(v, to[j], ease(clamp(at - i))));
     const yaw = c[0] + Math.sin(time * .16) * .07 + mx * .16, pitch = c[1] - my * .1, asp = w / h, dist = c[2] * (small ? 1.12 : Math.max(1.06, 1.6 / asp));
-    const tgt = [c[3], c[7] * 2.4, c[4]], eye = [tgt[0] + Math.sin(yaw) * Math.cos(pitch) * dist, tgt[1] + Math.sin(pitch) * dist, tgt[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
+    const tgt = [c[3], lift * 2, c[4]], eye = [tgt[0] + Math.sin(yaw) * Math.cos(pitch) * dist, tgt[1] + Math.sin(pitch) * dist, tgt[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
     const z = unit(sub(eye, tgt)), x = unit(cross([0, 1, 0], z)), y = cross(z, x), f = 1 / Math.tan((small ? .82 : .56) / 2), n = 1, r = 260;
     gl.uniformMatrix4fv(u.V, false, [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
     gl.uniformMatrix4fv(u.P, false, [f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]);
     gl.uniform2f(u.shift, small ? 0 : .4, small ? .42 : 0);
-    gl.uniform3f(u.eye, ...eye); gl.uniform1f(u.intro, intro); gl.uniform1f(u.narrow, narrow); gl.uniform1f(u.lift, c[7]);
-    gl.uniform1f(u.glow, Math.max(c[5], clamp((narrow - .9) * 10))); gl.uniform1f(u.sweep, c[6]); gl.uniform1f(u.sweepX, (time * 15 % 58) - 25); gl.uniform1f(u.time, time); gl.uniform1f(u.far, dist);
+    gl.uniform3f(u.eye, ...eye); gl.uniform1f(u.intro, intro); gl.uniform1f(u.narrow, narrow); gl.uniform1f(u.lift, lift);
+    gl.uniform1f(u.glow, Math.max(near(0), clamp((narrow - .9) * 10))); gl.uniform1f(u.sweep, near(3) * .6);
+    for (const [n, v] of [['build', near(2)], ['grow', p[2]], ['search', near(3)], ['reach', p[4]], ['spread', near(4)]]) gl.uniform1f(u[n], v);
+    gl.uniform1f(u.sweepX, (time * 15 % 58) - 25); gl.uniform1f(u.time, time); gl.uniform1f(u.far, dist);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, parts.length / 8);
   };
 }
@@ -142,8 +163,9 @@ function frame(now) {
       if (i < steps.length - 1 && sy >= top) at = i + clamp((sy - (end - H)) / H);
       if (motion) { box.classList.toggle('on', sy > top - H * .35 && sy < end - H * .72); box.classList.toggle('gone', sy >= end - H * .72) }
     });
-    const c = steps[3], narrow = clamp((sy - c.offsetTop + H * .15) / (c.offsetHeight - H * 1.1));
-    draw(at, narrow, motion ? clamp(time / 2.6) : 1, time, motion ? px : 0, motion ? py : 0);
+    // How far through each step we are, from 0 to 1
+    const p = steps.map(s => clamp((sy - s.offsetTop + H * .15) / (s.offsetHeight - H * 1.1)));
+    draw(at, p, motion ? clamp(time / 2.6) : 1, time, motion ? px : 0, motion ? py : 0);
   }
   if (motion) {
     const b = $('.words').getBoundingClientRect(), k = (H * .85 - b.top) / (b.height + H * .08) * (words.length + 6);

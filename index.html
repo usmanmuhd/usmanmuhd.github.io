@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Muhammad Usman, Senior Software Engineer</title>
-  <meta name="description" content="Muhammad Usman is a Senior Software Engineer at Cisco in Bengaluru, leading the architecture and build of failure analysis software for factories.">
+  <meta name="description" content="Muhammad Usman is a Senior Software Engineer at Cisco in Bengaluru, building systems that other teams can run, change and extend.">
   <meta property="og:title" content="Muhammad Usman, Senior Software Engineer">
-  <meta property="og:description" content="Leading the architecture and build of failure analysis software for Cisco’s factories.">
+  <meta property="og:description" content="I build systems that other teams can run, change and extend.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://usmanmuhd.github.io/">
   <link rel="canonical" href="https://usmanmuhd.github.io/">
@@ -27,7 +27,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="name" href="#main">Muhammad Usman</a>
-    <nav aria-label="Main"><a href="#workflow">Current work</a><a href="#work">Earlier work</a><a href="#experience">Experience</a></nav>
+    <nav aria-label="Main"><a href="#workflow">Projects</a><a href="#how">How I work</a><a href="#experience">Experience</a></nav>
     <button id="motion" type="button">Pause motion</button>
   </header>
 
@@ -36,45 +36,51 @@
       <canvas aria-hidden="true"></canvas>
 
       <section class="step hero"><div>
-        <h1>I design software for Cisco’s supply chain and lead the engineers who build it</h1>
-        <p>I’m Muhammad Usman, a Senior Software Engineer in Bengaluru. Right now I’m helping factories find out why returned hardware failed.</p>
+        <h1>I build systems that other teams can run and extend</h1>
+        <p>I’m Muhammad Usman, a Senior Software Engineer at Cisco in Bengaluru. I turn what experts know into software they can manage themselves.</p>
         <p class="go"><a href="https://www.linkedin.com/in/meusmanmuhd">LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></p>
       </div></section>
 
-      <section class="step" id="workflow"><div>
+      <section class="step long" id="workflow"><div>
         <h2>Failure analysis guided workflow</h2>
-        <p>When hardware comes back to Cisco, a factory has to find what failed. That depended on individual experience, data spread across systems, and reports written by hand.</p>
-        <p>I own the architecture and lead the build of a system that guides factories through it. It’s in pilot with a major factory, on a major product line.</p>
+        <p>When hardware comes back to Cisco, a factory has to find what failed. This system, now in pilot with a major factory, guides them through it. I defined the steps with experienced failure analysis engineers, who manage them with no code change.</p>
+        <p>Findings are recorded once, and reports are generated from that record for people to review. Next, I plan to add AI that reads test logs and suggests what to run.</p>
+        <p class="tech">AWS, Amazon S3, Kubernetes</p>
       </div></section>
 
       <section class="step"><div>
-        <h3>Bring the data together</h3>
-        <p>The workflow gathers data from multiple sources, so people don’t have to look it up system by system.</p>
-        <p>I designed it to tolerate missing data. If a source is slow, down or incomplete, the investigation carries on.</p>
-      </div></section>
-
-      <section class="step long"><div>
-        <h3>Rule things out, step by step</h3>
-        <p>I worked with experienced failure analysis engineers to define the steps that isolate a fault.</p>
-        <p>They manage those steps themselves, with no code change. The knowledge is theirs, so the workflow is too.</p>
+        <h2>Quality Portal</h2>
+        <p>Quality data in one place, replacing spreadsheets, an ageing application and several disconnected systems.</p>
+        <p>I built the foundation so each team can develop its own part without affecting the others. Around 20 developers and testers now build on it, and I still make the architecture decisions.</p>
+        <p class="tech">Microservices, micro-frontends, SQL defined in YAML</p>
       </div></section>
 
       <section class="step"><div>
-        <h3>Record once, report to everyone</h3>
-        <p>Factories enter structured data once. Every report is generated from that record automatically.</p>
-        <ul class="to"><li>Executives</li><li>Reviews</li><li>Customers</li></ul>
+        <h2>Failure analysis search</h2>
+        <p>I led a team of three that connected more than 15 data sources in one search.</p>
+        <p>It showed us that the data itself was too inconsistent to rely on. Better search couldn’t fix that. Capturing structured data at the source could, and that led to the guided workflow.</p>
+        <p class="tech">Elasticsearch</p>
+      </div></section>
+
+      <section class="step"><div>
+        <h2>Factory deployment</h2>
+        <p>Where it started: continuous deployment to factory machines on isolated networks, with unreliable connections and no tolerance for downtime. Local caches and services inside each factory kept it running.</p>
+        <p class="fig"><b>80%+</b>fewer production issues than the previous solution</p>
+        <p class="tech">Python, CI/CD</p>
       </div></section>
     </div>
 
-    <section class="lead"><p class="words">I take problems end to end: the architecture, the product decisions with the people who’ll use it, and the code. I’ve led a search team, an enterprise portal and a platform redesign. On the guided workflow, one factory is testing while we build, so feedback shapes what comes next.</p></section>
+    <section class="lead" id="how"><p class="words">I design with the experts, build the foundation, then hand over control. I use AI throughout development to deliver more with a small team, and I review everything that ships. The goal is software that other people can run, change and extend without me.</p></section>
+
+    <section class="past">
+      <h2>What I changed my mind about</h2>
+      <p class="note">My first version of the guided workflow was too slow for distant factories. I hadn’t planned enough for geography or slow connections, so I reworked it with caching and storage in each region.</p>
+    </section>
 
     <section class="work" id="work">
-      <h2>Earlier work</h2>
-      <article><h3>Reverse logistics portal</h3><p>Led development of the enterprise portal for searching and editing reverse logistics data, used from executive leadership to the factory floor.</p><p class="fig"><b>One</b>source of truth</p></article>
-      <article><h3>Failure analysis search</h3><p>Led the team that built a knowledge-based search across service requests, return authorizations and previous failure analyses.</p><p class="fig"><b data-n="3">3</b>record types, one search</p></article>
-      <article><h3>Deployment to isolated factory networks</h3><p>Built continuous deployment of Python packages to machines on isolated networks in factories worldwide.</p><p class="fig"><b data-n="80" data-s="%+">80%+</b>fewer production issues</p></article>
-      <article><h3>CI/CD platform on Kubernetes</h3><p>Designed and led the move from a monolith to microservices. Set up OpenSearch logging for manufacturing servers, and later moved on-premises applications to OpenShift.</p><p class="fig"><b data-n="100" data-s="s">100s</b>of engineers’ code checked by my CI pipelines</p></article>
-      <article><h3>Wikimedia article recommendations</h3><p>Improved the recommendation pipeline and its results during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less time on two API endpoints</p></article>
+      <h2>More work</h2>
+      <article><h3>Kubernetes migration</h3><p>Planned and carried out the move of more than 10 applications to Kubernetes, and set the target architecture for OpenShift. Introduced central logging with OpenSearch, Logstash and Filebeat.</p><p class="fig"><b data-n="10" data-s="×">10×</b>the load capacity, at 99.9% uptime</p></article>
+      <article><h3>Wikimedia article recommendations</h3><p>Improved Wikipedia’s article recommendation service during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less response time on two API endpoints</p></article>
     </section>
 
     <section class="past" id="experience">
@@ -85,28 +91,22 @@
         <li><h3>Software Engineer II</h3><p>Cisco</p><span>Nov 2021 – Oct 2024</span></li>
         <li><h3>Software Engineer</h3><p>Cisco</p><span>Aug 2020 – Oct 2021</span></li>
         <li><h3>Technical Undergraduate Intern</h3><p>Cisco</p><span>Jan – Jun 2020</span></li>
-        <li><h3>Software Engineer Intern</h3><p>Crio.Do</p><span>Jun – Jul 2019</span></li>
         <li><h3>Google Summer of Code</h3><p>Wikimedia Foundation</p><span>May – Aug 2019</span></li>
         <li><h3>BTech, Computer Science and Engineering</h3><p>PES University, specialising in data science</p><span>Aug 2016 – Jul 2020</span></li>
       </ol>
     </section>
 
-    <section class="more">
-      <div><h2>Skills</h2>
-        <dl>
-          <div><dt>Languages and APIs</dt><dd>Python, Django, REST APIs</dd></div>
-          <div><dt>Platform</dt><dd>Kubernetes, OpenShift, Docker, Ansible</dd></div>
-          <div><dt>Delivery</dt><dd>Jenkins, Git, Pytest, SonarQube</dd></div>
-          <div><dt>Search and logging</dt><dd>Elasticsearch, OpenSearch, Logstash, Filebeat, Sensu</dd></div>
-        </dl></div>
-      <div><h2>Certifications</h2>
-      <ol class="jobs">
-        <li><h3>AI / ML Professional Certification</h3><p>Canvas Credentials (Badgr)</p><span>Dec 2022</span></li>
-        <li><h3>Data Science @Cisco Green Belt</h3><p>Cisco</p><span>Oct 2021</span></li>
-        <li><h3>Cisco Certified Interviewer Award</h3><p>SocialTalent</p><span>Oct 2021</span></li>
-        <li><h3>ASU MCS Non-Degree Program Onboarding</h3><p>Coursera</p><span>Oct 2021</span></li>
-        <li><h3>Distributed Systems and Developer Foundation Micro-Experience</h3><p>Crio.Do</p><span>Jan 2019</span></li>
-      </ol></div>
+    <section class="past">
+      <h2>Technologies</h2>
+      <dl>
+        <div><dt>Architecture</dt><dd>System design, microservices, micro-frontends, configuration-driven design (YAML), caching</dd></div>
+        <div><dt>Backend</dt><dd>Python, Django, REST APIs, SQL</dd></div>
+        <div><dt>Cloud and platform</dt><dd>AWS (including S3), Kubernetes, OpenShift, Docker, Ansible</dd></div>
+        <div><dt>Delivery and quality</dt><dd>CI/CD, Jenkins, Pytest, SonarQube</dd></div>
+        <div><dt>Search and observability</dt><dd>Elasticsearch, OpenSearch, Logstash, Filebeat, Grafana</dd></div>
+        <div><dt>Ways of working</dt><dd>Technical leadership, mentoring, AI-assisted development</dd></div>
+        <div><dt>Certifications</dt><dd>AI / ML Professional Certification, Data Science @Cisco Green Belt</dd></div>
+      </dl>
     </section>
   </main>
 

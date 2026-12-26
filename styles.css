@@ -22,27 +22,26 @@ nav{display:flex;gap:28px}
 /* The board scene: a sticky canvas with the story scrolling over it */
 .scene{background:var(--deep);color:var(--ice);position:relative;overflow:clip}
 canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh}
-.step{position:relative;min-height:170vh;min-height:170svh;padding:0 var(--pad)}
-.step.hero{min-height:120vh;min-height:120svh}.step.long{min-height:260vh;min-height:260svh}.step:last-child{min-height:150vh;min-height:150svh}
+.step{position:relative;min-height:180vh;min-height:180svh;padding:0 var(--pad)}
+.step.hero{min-height:120vh;min-height:120svh}.step.long{min-height:250vh;min-height:250svh}
 .step>div{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;max-width:min(560px,44vw);padding:90px 0 60px}
 .step.hero>div{max-width:min(680px,52vw)}
 .step>div::before{content:"";position:absolute;inset:0 -14vw 0 calc(-1*var(--pad));z-index:-1;background:linear-gradient(90deg,#06222e 35%,#06222ed9 62%,#06222e00);opacity:1!important;transform:none!important}
 h1{font-size:clamp(38px,5vw,72px)}
-.step h3{font-size:clamp(32px,4vw,54px)}
+.step h2{font-size:clamp(32px,4vw,54px)}
 .step p{margin-top:22px;color:#c3dce5;font-size:clamp(18px,1.4vw,20px);text-wrap:pretty}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px!important}
 .go a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:1px solid currentColor;border-radius:8px;text-decoration:none;font-weight:600;font-size:17px;color:var(--ice);transition:background .3s,color .3s,transform .5s var(--ease)}
 .go a:first-child{background:var(--ice);color:var(--deep);border-color:var(--ice)}
 .go a:hover{background:#fff;color:var(--deep);transform:translateY(-3px)}
-.to{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
-.to li{padding:12px 20px;border-radius:8px;background:var(--hot);color:#2b0508;font-weight:600}
-.motion .to li{animation:send 3.6s calc(var(--i)*.18s) var(--ease) infinite}
-.to li:nth-child(2){--i:1}.to li:nth-child(3){--i:2}
-@keyframes send{0%{transform:translateX(0)}12%{transform:translateX(14px)}40%,100%{transform:none}}
 .motion .step>div>*{transition:opacity .7s,transform 1s var(--ease);transition-delay:calc(var(--i,0)*80ms)}
 .motion .step>div:not(.on)>*{opacity:0;transform:translateY(44px)}
 .motion .step>div.gone>*{transform:translateY(-44px);transition-delay:0s}
 .step>div>:nth-child(2){--i:1}.step>div>:nth-child(3){--i:2}
+
+.step .tech{color:var(--ice);font-weight:600;font-size:17px}
+.step .fig b{color:#ff7a7e}
+.step>div>:nth-child(4){--i:3}
 
 /* Sections below */
 main>section{padding:clamp(80px,11vw,170px) var(--pad)}
@@ -63,12 +62,9 @@ article p{color:var(--soft);text-wrap:pretty}
   article:hover::before{clip-path:inset(0)}article:hover>*{color:var(--ice)}article:hover b{color:#ff7a7e}
   .motion article:hover h3{transform:translateX(14px)}
 }
-.past,.more{padding-top:0!important}
-.past,.more>div{display:grid;gap:clamp(24px,3vw,44px)}
+.past{padding-top:0!important;display:grid;gap:clamp(24px,3vw,44px)}
 .past{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,7vw,110px)}
-.more>div{align-content:start}
-.more h2{font-size:clamp(30px,3.2vw,42px)}
+.note{font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.01em;max-width:32em;text-wrap:pretty}
 .jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;padding:18px 0;border-top:1px solid var(--rule)}
 .jobs h3{font-size:20px;line-height:1.3;letter-spacing:-.01em}
 .jobs p{grid-row:2}.jobs p,.jobs span,dt{color:var(--soft)}.jobs span{font-variant-numeric:tabular-nums}
@@ -88,8 +84,8 @@ footer p{margin-top:20px;color:#c3dce5}
   .step p{margin-top:14px;font-size:17px;line-height:1.5}.go{margin-top:22px!important}
   h1{font-size:clamp(32px,8.6vw,54px)}
   article{grid-template-columns:minmax(0,1fr);padding:30px 0}
-  .fig b{font-size:60px;margin-top:6px}
-  .past,.more{grid-template-columns:minmax(0,1fr)}
+  .fig b{font-size:60px;margin-top:6px}.step .fig b{font-size:48px}.step h2{font-size:30px}.step .tech{font-size:16px}
+  .past{grid-template-columns:minmax(0,1fr)}
   nav{order:3;width:100%;gap:22px}
 }
 @media(max-width:480px){.jobs li{grid-template-columns:minmax(0,1fr)}.jobs p{grid-row:auto}}
