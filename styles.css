@@ -17,17 +17,18 @@ a{color:inherit}
 [id]{scroll-margin-top:104px}.step[id]{scroll-margin-top:0}
 
 /* Top bar */
-header{position:sticky;top:12px;z-index:5;display:flex;align-items:center;gap:30px;width:min(780px,100% - 24px);height:60px;margin:12px auto -72px;padding:0 10px 0 26px;border-radius:30px}
-:root:has(.stage[data-k="3"]){--glass:#2a423999;--rim:#ffffff1f;--shine:#ffffff40;--on:#f2f5f1}
-header,#motion,#theme,.pin{color:var(--on,var(--ink));transition:background .6s,color .6s}
+header{position:fixed;inset:12px 0 auto;z-index:5;display:flex;align-items:center;gap:30px;width:min(780px,100% - 24px);height:60px;margin:0 auto;padding:0 10px 0 26px;border-radius:30px}
+:root:has(.stage[data-k="3"]){--glass:#2a423999;--rim:#ffffff1f;--shine:#ffffff40;--on:#f2f5f1;--rule:#e8eee924}
+header,#motion,#theme,#menu,.pin{color:var(--on,var(--ink));transition:background .6s,color .6s}
 header,#motion,.pin{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 10px 30px #06120e2b}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;font-weight:500}
 nav{display:flex;gap:30px}nav a:hover{color:var(--fig)}
 .name{font-weight:700!important;letter-spacing:-.015em;margin-right:auto}
-#theme,#motion{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer;background:none}
-#theme:hover,#motion:hover{color:var(--fig)}
+#theme,#motion,#menu{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer;background:none}
+#menu{display:none}
+@media(hover:hover){#theme:hover,#motion:hover{color:var(--fig)}}
 #motion{background:var(--glass);position:fixed;right:calc(var(--pad) - 12px);bottom:16px;z-index:5;border-radius:50%}
-html:not(.js) :is(#motion,#theme){display:none}
+html:not(.js) :is(#motion,#theme,#menu){display:none}
 
 /* The model: full-width ground that changes with each project, the story scrolls over it */
 [data-k]{--panel:light-dark(#dfe3dc,#0e1b17);--ti:var(--ink);--ts:light-dark(#3f524b,#b3c4bb)}
@@ -96,14 +97,16 @@ footer .go a:hover{background:#f7f8f5;border-color:#f7f8f5}
   body{font-size:16px}
   header{gap:22px}nav{gap:22px}header a{font-size:15px}
   .step>div,.step.hero>div{max-width:none;justify-content:flex-end;padding:0 0 34px}
-  .step>div::before{content:"";position:absolute;inset:36% calc(-1*var(--pad)) 0;z-index:-1;background:linear-gradient(#0000,var(--panel) 26%);opacity:1!important;transform:none!important}
-  .step.hero>div::before{inset-block-start:46%}
+  .step>div::before{content:"";position:absolute;inset:calc(var(--cut,45%) - 26px) calc(-1*var(--pad)) 0;z-index:-1;background:linear-gradient(#0000,var(--panel) 40px);opacity:1!important;transform:none!important}
   .step>div:not(.on)::before{opacity:0!important}
-  h1{font-size:clamp(38px,11.2vw,62px)}.step.hero p{margin-top:16px}
+  h1{font-size:clamp(32px,9.3vw,62px);line-height:1}.step.hero p{margin-top:16px}
   .step p{margin-top:12px;font-size:16px;line-height:1.48}.step h2{font-size:33px}.step .chips{margin-top:14px;padding-right:52px}.go{margin-top:20px!important}
   .step .fig b{font-size:54px}.pin{font-size:13px}.pin.extra{display:none}
   .past,.work{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:480px){
-  header{height:96px;margin-bottom:-108px;padding:0 10px 0 20px;flex-wrap:wrap;gap:0;align-content:center}nav{order:3;width:100%}.name{font-size:17px!important}[id]{scroll-margin-top:124px}.step[id]{scroll-margin-top:0}
+  header{height:auto;min-height:60px;padding:8px 8px 8px 22px;flex-wrap:wrap;gap:0}#menu{display:grid}.name{font-size:17px!important}
+  nav{display:none;order:3;width:100%;flex-direction:column;gap:0;padding:4px 14px 6px 0}.open nav{display:flex}nav a{min-height:50px!important;font-size:18px!important;border-top:1px solid var(--rule,var(--line))}
   .jobs li,dl>div{grid-template-columns:minmax(0,1fr)}.jobs p{grid-row:auto}}
+@media(max-width:820px) and (max-height:740px){
+  .step>div,.step.hero>div{padding-bottom:24px}.step p{font-size:15px;line-height:1.42;margin-top:10px}.step h2{font-size:29px}.step .fig b{font-size:44px;margin-bottom:4px}.step .chips{margin-top:10px}}

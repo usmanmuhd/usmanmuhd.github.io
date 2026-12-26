@@ -38,6 +38,13 @@ paintTheme();
 themeBtn.onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme) } catch {} paintTheme(); wake() };
 sysDark.addEventListener('change', () => { paintTheme(); wake() });
 
+/* ---------- Phone menu ---------- */
+const bar = $('header'), menu = $('#menu');
+const openMenu = on => { bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', on) };
+menu.onclick = () => openMenu(!bar.classList.contains('open'));
+addEventListener('click', e => { if (!bar.contains(e.target) || e.target.closest('header a')) openMenu(false) });
+addEventListener('keydown', e => { if (e.key == 'Escape' && bar.classList.contains('open')) { openMenu(false); menu.focus() } });
+
 /* ---------- Scene: one set of blocks that rearranges into a different system for each project ---------- */
 const stage = $('.stage'), canvas = $('canvas'), steps = $$('.step'), scene = $('.scene');
 const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -154,6 +161,27 @@ if (gl) {
   /* Camera for each layout: turn, tilt, distance, height of the target */
   const cams = [[.72, .5, 70, 3.4], [.42, .74, 101, .4], [.68, .72, 97, 1], [.5, .7, 100, 1], [.3, .8, 110, 0]];
 
+  /* On phones the model is sized and centred to fit between the top bar and the text, whatever the screen height */
+  const BAR = 72, eyeAt = (yaw, tilt, dist, ty) => [Math.sin(yaw) * Math.cos(tilt) * dist, ty + Math.sin(tilt) * dist, Math.cos(yaw) * Math.cos(tilt) * dist];
+  const zoom = 1 / Math.tan(.17), bounds = cams.map(([yaw, tilt, dist, ty], i) => {
+    const V = look(eyeAt(yaw, tilt, dist, ty), [0, ty, 0]), r = [9, -9, 9, -9];
+    for (const [x, y, z, w, h, d] of layouts[i](1, 2)) if (w) for (const a of [-.5, .5]) for (const b of [0, 1]) for (const c of [-.5, .5]) {
+      const q = [x + a * w, y + b * h, z + c * d], [X, Y, Z] = [0, 1, 2].map(n => V[n] * q[0] + V[n + 4] * q[1] + V[n + 8] * q[2] + V[n + 12]), u = zoom * X / -Z, v = zoom * Y / -Z;
+      r[0] = Math.min(r[0], u); r[1] = Math.max(r[1], u); r[2] = Math.min(r[2], v); r[3] = Math.max(r[3], v);
+    }
+    return r;
+  });
+  let fits = [], fitKey = '';
+  const measure = (W, H) => {
+    const heads = steps.map(s => s.firstElementChild.firstElementChild.offsetTop), key = [W, H, ...heads].join();
+    if (key == fitKey) return; fitKey = key;
+    fits = bounds.map(([x0, x1, y0, y1], i) => {
+      const top = BAR + (i ? 40 : 14), end = Math.max(top + 90, heads[i] - 16), k = Math.max((x1 - x0) * H / W / 1.88, (y1 - y0) * H / (end - top) / 2);
+      steps[i].style.setProperty('--cut', heads[i] + 'px');
+      return [k, -(x0 + x1) * H / W / 2 / k, 1 - (top + end) / H - (y0 + y1) / 2 / k];
+    });
+  };
+
   draw = (at, p, intro, time, mx, my) => {
     const w0 = isDark() ? 1 : 0; night = motion ? night + (w0 - night) * .06 : w0;
     const small = innerWidth <= 820, dpr = Math.min(devicePixelRatio || 1, 1.75), w = canvas.clientWidth * dpr | 0, h = canvas.clientHeight * dpr | 0;
@@ -174,9 +202,11 @@ if (gl) {
     gl.useProgram(depth); gl.uniformMatrix4fv(dU('S'), false, S); gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, N);
 
     const e = ease(clamp(f)), c = cams[i].map((v, j) => mix(v, cams[Math.min(4, i + 1)][j], e)), asp = w / h;
-    const yaw = c[0] + Math.sin(time * .17) * .06 + mx * .22, tilt = c[1] - my * .1, dist = c[2] * (small ? Math.max(1.15, .98 / asp) : Math.max(1, 1.58 / asp));
-    const tgt = [0, c[3], 0], eye = [Math.sin(yaw) * Math.cos(tilt) * dist, tgt[1] + Math.sin(tilt) * dist, Math.cos(yaw) * Math.cos(tilt) * dist], z = 1 / Math.tan(.17), n = 10, far = 420;
-    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt)), sx = small ? 0 : mix(.5, .46, ease(clamp(at))), bar = document.querySelector('header').offsetHeight + 12, sy = small ? mix(.2, .5 - bar / canvas.clientHeight, ease(clamp(at))) : -.03;
+    if (small) measure(canvas.clientWidth, canvas.clientHeight);
+    const fit = small ? fits[i].map((v, j) => mix(v, fits[Math.min(4, i + 1)][j], e)) : [Math.max(1, 1.58 / asp), mix(.5, .46, ease(clamp(at))), -.03];
+    const yaw = c[0] + Math.sin(time * .17) * .06 + mx * .22, tilt = c[1] - my * .1, dist = c[2] * fit[0];
+    const tgt = [0, c[3], 0], eye = eyeAt(yaw, tilt, dist, c[3]), z = zoom, n = 10, far = 700, sx = fit[1], sy = fit[2];
+    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(main); gl.uniformMatrix4fv(mU('M'), false, M); gl.uniformMatrix4fv(mU('S'), false, S); gl.uniform2f(mU('shift'), sx, sy); gl.uniform3f(mU('L'), ...L); gl.uniform3f(mU('eye'), ...eye); gl.uniform1f(mU('night'), night); gl.uniform4fv(mU('lamp'), lamps.slice(0, 8).flat());
     gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, N);
@@ -187,7 +217,7 @@ if (gl) {
     pins.forEach((l, k) => l.forEach(({ el, at: where }) => {
       const show = clamp(1 - Math.abs(at - k) * 5); el.style.opacity = show; if (!show) return;
       const q = where(k == i ? A : B), v = [0, 1, 3].map(r => M[r] * q[0] + M[r + 4] * q[1] + M[r + 8] * q[2] + M[r + 12]), W = canvas.clientWidth, H = canvas.clientHeight, half = el.offsetWidth / 2 + 10;
-      const X = Math.min(W - half, Math.max(half, ((v[0] / v[2] + sx) * .5 + .5) * W)) + canvas.offsetLeft, Y = Math.max(bar + el.offsetHeight + 24, (.5 - (v[1] / v[2] + sy) * .5) * H + canvas.offsetTop); // never under the top bar
+      const X = Math.min(W - half, Math.max(half, ((v[0] / v[2] + sx) * .5 + .5) * W)) + canvas.offsetLeft, Y = Math.max(BAR + el.offsetHeight + 22, (.5 - (v[1] / v[2] + sy) * .5) * H + canvas.offsetTop); // never under the top bar
       el.style.transform = `translate(${X}px,${Y}px) translate(-50%,-100%) translateY(-14px)`;
     }));
   };
