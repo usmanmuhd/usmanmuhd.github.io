@@ -12,12 +12,14 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--hot);outline-offset:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;color:#000;padding:8px 12px}
 
-header{position:absolute;inset:0 0 auto;z-index:3;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;padding:18px var(--pad);color:var(--ice);font-size:16px}
-header a,header button{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 16px/1 "Instrument Sans",system-ui,sans-serif;background:none;border:0;padding:0;color:inherit;cursor:pointer}
-header a:hover,header button:hover{text-decoration:underline;text-underline-offset:5px}
+header{--h:68px;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:0 28px;align-items:center;align-content:center;height:var(--h);margin-bottom:calc(-1*var(--h));padding:0 var(--pad);color:var(--ice);background:#06222eeb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #dff1f71f}
+header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px;line-height:1}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
 .name{font-weight:600!important;margin-right:auto}
 nav{display:flex;gap:28px}
-#motion{color:#9dbac6}html:not(.js) #motion{display:none}
+[id]{scroll-margin-top:100px}.step[id]{scroll-margin-top:0}
+#motion{position:fixed;right:16px;bottom:16px;z-index:5;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #dff1f733;border-radius:50%;background:#06222eeb;color:#c3dce5;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:color .3s,background .3s}
+#motion:hover{background:var(--ice);color:var(--deep)}html:not(.js) #motion{display:none}
 
 /* The board scene: a sticky canvas with the story scrolling over it */
 .scene{background:var(--deep);color:var(--ice);position:relative;overflow:clip}
@@ -79,13 +81,13 @@ footer p{margin-top:20px;color:#c3dce5}
 
 @media(max-width:820px){
   body{font-size:17px}
-  .step>div,.step.hero>div{max-width:none;justify-content:flex-end;padding:0 0 34px}
+  .step>div,.step.hero>div{max-width:none;justify-content:flex-end;padding:0 0 68px}
   .step>div::before{content:"";position:absolute;inset:30% calc(-1*var(--pad)) 0;z-index:-1;background:linear-gradient(#06222e00,#06222ee0 34%,#06222e 60%)}
   .step p{margin-top:14px;font-size:17px;line-height:1.5}.go{margin-top:22px!important}
   h1{font-size:clamp(32px,8.6vw,54px)}
   article{grid-template-columns:minmax(0,1fr);padding:30px 0}
   .fig b{font-size:60px;margin-top:6px}.step .fig b{font-size:48px}.step h2{font-size:30px}.step .tech{font-size:16px}
   .past{grid-template-columns:minmax(0,1fr)}
-  nav{order:3;width:100%;gap:22px}
+  header{--h:96px;top:-46px}nav{width:100%;gap:22px}
 }
 @media(max-width:480px){.jobs li{grid-template-columns:minmax(0,1fr)}.jobs p{grid-row:auto}}
