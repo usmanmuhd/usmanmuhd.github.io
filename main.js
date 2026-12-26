@@ -37,6 +37,21 @@ const bar = $('header'), menu = $('#menu');
 const openMenu = on => { bar.classList.toggle('open', on); menu.setAttribute('aria-expanded', on) };
 menu.onclick = () => openMenu(!bar.classList.contains('open'));
 addEventListener('click', e => { if (!bar.contains(e.target) || e.target.closest('header a')) openMenu(false) });
+// Jump to sections without adding #section to the address. The links still work without JavaScript.
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), to = a && document.getElementById(a.hash.slice(1));
+  if (!to || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  to.tabIndex = -1;
+  to.focus({ preventScroll: true });
+  to.scrollIntoView();
+});
+addEventListener('load', async () => {
+  if (!location.hash) return;
+  await document.fonts.ready;
+  document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  history.replaceState(null, '', location.pathname + location.search);
+});
 addEventListener('keydown', e => { if (e.key == 'Escape' && bar.classList.contains('open')) { openMenu(false); menu.focus() } });
 
 /* ---------- Scene: one set of blocks that rearranges into a different system for each project ---------- */

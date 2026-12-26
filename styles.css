@@ -14,7 +14,7 @@ h2{font-size:clamp(34px,4.2vw,60px)}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--hot);outline-offset:4px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:#fff;color:#000;padding:8px 12px}
-[id]{scroll-margin-top:104px}.step[id]{scroll-margin-top:0}
+[tabindex="-1"]:focus{outline:0}[id]{scroll-margin-top:104px}.step[id]{scroll-margin-top:0}
 
 /* Top bar */
 header{position:fixed;inset:12px 0 auto;z-index:5;display:flex;align-items:center;gap:30px;width:min(780px,100% - 24px);height:60px;margin:0 auto;padding:0 10px 0 26px;border-radius:30px}
