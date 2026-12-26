@@ -12,7 +12,7 @@ if (motion) {
       (function f(t) { const k = clamp((t - t0) / 1500); b.textContent = Math.round(n * (1 - (1 - k) ** 4)) + (b.dataset.s || ''); if (k < 1) requestAnimationFrame(f) })(t0);
     }
   }), { threshold: .15 });
-  $$('main>section h2,article,.note,.jobs li,dl>div,footer>*').forEach(e => { e.classList.add('rv'); if (e.matches('.jobs li,dl>div')) e.style.setProperty('--d', [...e.parentNode.children].indexOf(e) % 4); seen.observe(e) });
+  $$('main>section h2,article,.jobs li,dl>div,footer>*').forEach(e => { e.classList.add('rv'); if (e.matches('.jobs li,dl>div')) e.style.setProperty('--d', [...e.parentNode.children].indexOf(e) % 4); seen.observe(e) });
   const say = $('.words'); say.innerHTML = say.textContent.split(' ').map(w => `<span>${w}</span>`).join(' ');
 }
 const words = $$('.words span');
