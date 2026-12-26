@@ -42,6 +42,7 @@ function start() {
   }
 
   /* Reveals, counters, flap board */
+  $$('.why li').forEach((e, i) => { e.classList.add('rv'); e.style.setProperty('--i', i) });
   $$('.senior .rv').forEach((e, i) => e.style.setProperty('--i', i));
   $$('.certs .rv').forEach((e, i) => e.style.setProperty('--i', i));
   const seen = new IntersectionObserver(es => es.forEach(e => {
@@ -95,11 +96,11 @@ function start() {
     bar.style.transform = `scaleX(${scrollY / Math.max(1, root.scrollHeight - H)})`;
     if (sy < H * 1.6) layers.forEach(g => { const k = +g.dataset.depth; g.setAttribute('transform', `translate(${px * 70 * k} ${sy * k + py * 50 * k})`) });
     cases.forEach((c, i) => {
-      const enter = clamp((sy - tops[i] + H) / H, 0, 2); if (enter <= 0 || sy > tops[3] + H * 2) return;
+      const enter = clamp((sy - tops[i] + H) / H, 0, 2); if (enter <= 0 || sy > tops.at(-1) + H * 2) return;
       c.style.setProperty('--q', (1 - Math.min(enter, 1)).toFixed(3));
-      const under = i < 3 ? clamp((sy - tops[i + 1] + H) / H, 0, 1) : 0;
+      const under = i < cases.length - 1 ? clamp((sy - tops[i + 1] + H) / H, 0, 1) : 0;
       c.firstElementChild.style.transform = under ? `scale(${1 - under * .14}) translateY(${-under * 50}px)` : '';
-      if (i == 3) setSplit(clamp((enter - .55) / .45, 0, 1));
+      if (c.contains(split)) setSplit(clamp((enter - .55) / .45, 0, 1));
     });
     const moving = ride.draw(sy);
     const f = clamp((H - foot.getBoundingClientRect().top) / foot.offsetHeight, 0, 1);
