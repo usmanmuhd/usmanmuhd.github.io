@@ -15,11 +15,13 @@
     // Animation is on unless the system or the visitor asks for less motion.
     { let off = matchMedia('(prefers-reduced-motion:reduce)').matches;
       try { const s = localStorage.getItem('motion'); if (s) off = s === 'off' } catch {}
-      document.documentElement.classList.add('js', off ? 'still' : 'motion') }
+      document.documentElement.classList.add('js', off ? 'still' : 'motion');
+      // Light or dark follows the system until the visitor picks one.
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {} }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
@@ -28,57 +30,58 @@
   <header>
     <a class="name" href="#main">Muhammad Usman</a>
     <nav aria-label="Main"><a href="#workflow">Projects</a><a href="#how">How I work</a><a href="#experience">Experience</a></nav>
+    <button id="theme" type="button"></button>
   </header>
 
   <main id="main">
     <div class="scene">
-      <canvas aria-hidden="true"></canvas>
+      <div class="stage" data-k="0" aria-hidden="true"><canvas></canvas></div>
 
-      <section class="step hero"><div>
+      <section class="step hero" data-k="0"><div>
         <h1>I build systems that other teams can run and extend</h1>
         <p>I’m Muhammad Usman, a Senior Software Engineer at Cisco in Bengaluru. I turn what experts know into software they can manage themselves.</p>
         <p class="go"><a href="https://www.linkedin.com/in/meusmanmuhd">LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></p>
       </div></section>
 
-      <section class="step long" id="workflow"><div>
+      <section class="step long" data-k="1" id="workflow"><div>
         <h2>Failure analysis guided workflow</h2>
         <p>When hardware comes back to Cisco, a factory has to find what failed. This system, now in pilot with a major factory, guides them through it. I defined the steps with experienced failure analysis engineers, who manage them with no code change.</p>
         <p>Findings are recorded once, and reports are generated from that record for people to review. Next, I plan to add AI that reads test logs and suggests what to run.</p>
-        <p class="tech">AWS, Amazon S3, Kubernetes</p>
+        <ul class="chips"><li>AWS</li><li>Amazon S3</li><li>Kubernetes</li></ul>
       </div></section>
 
-      <section class="step"><div>
+      <section class="step" data-k="2"><div>
         <h2>Quality Portal</h2>
         <p>Quality data in one place, replacing spreadsheets, an ageing application and several disconnected systems.</p>
         <p>I built the foundation so each team can develop its own part without affecting the others. Around 20 developers and testers now build on it, and I still make the architecture decisions.</p>
-        <p class="tech">Microservices, micro-frontends, SQL defined in YAML</p>
+        <ul class="chips"><li>Microservices</li><li>Micro-frontends</li><li>SQL defined in YAML</li></ul>
       </div></section>
 
-      <section class="step"><div>
+      <section class="step" data-k="3"><div>
         <h2>Failure analysis search</h2>
         <p>I led a team of three that connected more than 15 data sources in one search.</p>
         <p>It showed us that the data itself was too inconsistent to rely on. Better search couldn’t fix that. Capturing structured data at the source could, and that led to the guided workflow.</p>
-        <p class="tech">Elasticsearch</p>
+        <ul class="chips"><li>Elasticsearch</li></ul>
       </div></section>
 
-      <section class="step"><div>
+      <section class="step" data-k="4"><div>
         <h2>Factory deployment</h2>
         <p>Where it started: continuous deployment to factory machines on isolated networks, with unreliable connections and no tolerance for downtime. Local caches and services inside each factory kept it running. I later led its move from a monolith to microservices on Kubernetes.</p>
         <p class="fig"><b>80%+</b>fewer production issues than the previous solution</p>
-        <p class="tech">Python, CI/CD</p>
+        <ul class="chips"><li>Python</li><li>CI/CD</li></ul>
       </div></section>
     </div>
 
     <section class="lead" id="how"><p class="words">I design with the experts, build the foundation, then hand over control. I use AI throughout development to deliver more with a small team, and I review everything that ships. The goal is software that other people can run, change and extend without me.</p></section>
 
-    <section class="past">
+    <section class="past mind">
       <h2>What I changed my mind about</h2>
       <p class="note">My first version of the guided workflow was too slow for distant factories. I hadn’t planned enough for geography or slow connections, so I reworked it with caching and storage in each region.</p>
     </section>
 
     <section class="work" id="work">
       <h2>More work</h2>
-      <article><h3>Kubernetes migration</h3><p>Planned and carried out the move of more than 10 applications to Kubernetes, and set the target architecture for OpenShift. Introduced logging, alerting and proactive monitoring with OpenSearch, Logstash and Filebeat.</p><p class="fig"><b data-n="10" data-s="×">10×</b>the load capacity, at 99.9% uptime</p></article>
+      <article><h3>Kubernetes migration</h3><p>Planned and carried out the move of more than 10 applications to Kubernetes, and set the target architecture for OpenShift. Introduced logging, alerting and proactive monitoring with OpenSearch, Logstash and Filebeat.</p><p class="fig"><b data-n="10" data-s="x">10x</b>the load capacity, at 99.9% uptime</p></article>
       <article><h3>Wikimedia article recommendations</h3><p>Improved Wikipedia’s article recommendation service during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less response time on two API endpoints</p></article>
     </section>
 
@@ -95,16 +98,16 @@
       </ol>
     </section>
 
-    <section class="past">
+    <section class="past tools">
       <h2>Technologies</h2>
       <dl>
-        <div><dt>Architecture</dt><dd>System design, microservices, micro-frontends, configuration-driven design (YAML), caching</dd></div>
-        <div><dt>Backend</dt><dd>Python, Django, REST APIs, SQL</dd></div>
-        <div><dt>Cloud and platform</dt><dd>AWS (including S3), Kubernetes, OpenShift, Docker, Ansible</dd></div>
-        <div><dt>Delivery and quality</dt><dd>CI/CD, Jenkins, Pytest, SonarQube</dd></div>
-        <div><dt>Search and observability</dt><dd>Elasticsearch, OpenSearch, Logstash, Filebeat, Grafana</dd></div>
-        <div><dt>Ways of working</dt><dd>Technical leadership, mentoring, AI-assisted development</dd></div>
-        <div><dt>Certifications</dt><dd>AI / ML Professional Certification, Data Science @Cisco Green Belt</dd></div>
+        <div><dt>Architecture</dt><dd><ul class="chips"><li>System design</li><li>Microservices</li><li>Micro-frontends</li><li>Configuration-driven design (YAML)</li><li>Caching</li></ul></dd></div>
+        <div><dt>Backend</dt><dd><ul class="chips"><li>Python</li><li>Django</li><li>REST APIs</li><li>SQL</li></ul></dd></div>
+        <div><dt>Cloud and platform</dt><dd><ul class="chips"><li>AWS (including S3)</li><li>Kubernetes</li><li>OpenShift</li><li>Docker</li><li>Ansible</li></ul></dd></div>
+        <div><dt>Delivery and quality</dt><dd><ul class="chips"><li>CI/CD</li><li>Jenkins</li><li>Pytest</li><li>SonarQube</li></ul></dd></div>
+        <div><dt>Search and observability</dt><dd><ul class="chips"><li>Elasticsearch</li><li>OpenSearch</li><li>Logstash</li><li>Filebeat</li><li>Grafana</li></ul></dd></div>
+        <div><dt>Ways of working</dt><dd><ul class="chips"><li>Technical leadership</li><li>Mentoring</li><li>AI-assisted development</li></ul></dd></div>
+        <div><dt>Certifications</dt><dd><ul class="chips"><li>AI / ML Professional Certification</li><li>Data Science @Cisco Green Belt</li></ul></dd></div>
       </dl>
     </section>
   </main>
@@ -112,9 +115,11 @@
   <button id="motion" type="button"></button>
 
   <footer>
+    <div class="end">
     <h2>Get in touch</h2>
     <p>LinkedIn is the best place to reach me.</p>
     <p class="go"><a href="https://www.linkedin.com/in/meusmanmuhd">Message me on LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></p>
+    </div>
   </footer>
 </body>
 </html>
