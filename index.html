@@ -11,64 +11,73 @@
   <meta property="og:url" content="https://usmanmuhd.github.io/">
   <link rel="canonical" href="https://usmanmuhd.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Animation is on unless the system or the visitor asks for less motion.
+    { let off = matchMedia('(prefers-reduced-motion:reduce)').matches;
+      try { const s = localStorage.getItem('motion'); if (s) off = s === 'off' } catch {}
+      document.documentElement.classList.add('js', off ? 'still' : 'motion') }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
-    <h1>Muhammad Usman</h1>
-    <p class="role">Senior Software Engineer at Cisco, Bengaluru</p>
-    <nav aria-label="Links"><a href="https://www.linkedin.com/in/meusmanmuhd">LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></nav>
+    <a class="name" href="#main">Muhammad Usman</a>
+    <nav aria-label="Main"><a href="#workflow">Current work</a><a href="#work">Earlier work</a><a href="#experience">Experience</a></nav>
+    <button id="motion" type="button">Pause motion</button>
   </header>
 
   <main id="main">
-    <section class="intro">
-      <p class="big">I design software for Cisco’s supply chain and lead the engineers who build it. Right now that’s a guided workflow that helps factories find out why returned hardware failed.</p>
-      <p>I joined Cisco as an intern in 2020. Since then I’ve built deployment for its factory networks, moved a CI/CD monolith to microservices, and led the failure analysis search and reverse logistics portal. My work covers architecture, product decisions, data and hands-on code.</p>
-    </section>
+    <div class="scene">
+      <canvas aria-hidden="true"></canvas>
 
-    <section>
-      <h2>Current work</h2>
-      <div>
-        <h3>Failure analysis guided workflow</h3>
-        <p class="meta">Architecture and technical lead. In pilot with a major factory, on a major product line.</p>
-        <p>When hardware comes back to Cisco, a factory has to isolate the fault. That depended on individual experience, data spread across systems, and reports written by hand for each audience.</p>
-        <p>I worked with experienced failure analysis engineers to define the isolation steps, then designed a system that guides factories through them, gathers data from multiple sources, and generates the reports. The goal is to shorten failure analysis.</p>
+      <section class="step hero"><div>
+        <h1>I design software for Cisco’s supply chain and lead the engineers who build it</h1>
+        <p>I’m Muhammad Usman, a Senior Software Engineer in Bengaluru. Right now I’m helping factories find out why returned hardware failed.</p>
+        <p class="go"><a href="https://www.linkedin.com/in/meusmanmuhd">LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></p>
+      </div></section>
 
-        <figure>
-          <div class="flow">
-            <div><strong>Inputs</strong><span>Factory entries</span><span>Multiple data sources</span></div>
-            <div class="core"><strong>Guided workflow</strong><span>Targeted isolation steps</span><span>Structured record</span></div>
-            <div><strong>Reports</strong><span>Executives and reviews</span><span>Customers</span></div>
-          </div>
-          <figcaption>Failure analysis engineers manage the steps themselves, with no code change.</figcaption>
-        </figure>
+      <section class="step" id="workflow"><div>
+        <h2>Failure analysis guided workflow</h2>
+        <p>When hardware comes back to Cisco, a factory has to find what failed. That depended on individual experience, data spread across systems, and reports written by hand.</p>
+        <p>I own the architecture and lead the build of a system that guides factories through it. It’s in pilot with a major factory, on a major product line.</p>
+      </div></section>
 
-        <h4>Design decisions</h4>
-        <dl>
-          <div><dt>Experts own the workflow</dt><dd>The knowledge belongs to the failure analysis engineers, so they control the steps. Changing the workflow doesn’t need a developer or a release.</dd></div>
-          <div><dt>Record once</dt><dd>Factories enter structured data once, and every report is built from that record.</dd></div>
-          <div><dt>Tolerate missing data</dt><dd>If a source system is slow, down or incomplete, the investigation carries on.</dd></div>
-          <div><dt>Pilot before scale</dt><dd>One factory is testing it while we build the full workflow, so feedback shapes what comes next.</dd></div>
-        </dl>
-      </div>
-    </section>
+      <section class="step"><div>
+        <h3>Bring the data together</h3>
+        <p>The workflow gathers data from multiple sources, so people don’t have to look it up system by system.</p>
+        <p>I designed it to tolerate missing data. If a source is slow, down or incomplete, the investigation carries on.</p>
+      </div></section>
 
-    <section>
+      <section class="step long"><div>
+        <h3>Rule things out, step by step</h3>
+        <p>I worked with experienced failure analysis engineers to define the steps that isolate a fault.</p>
+        <p>They manage those steps themselves, with no code change. The knowledge is theirs, so the workflow is too.</p>
+      </div></section>
+
+      <section class="step"><div>
+        <h3>Record once, report to everyone</h3>
+        <p>Factories enter structured data once. Every report is generated from that record automatically.</p>
+        <ul class="to"><li>Executives</li><li>Reviews</li><li>Customers</li></ul>
+      </div></section>
+    </div>
+
+    <section class="lead"><p class="words">I take problems end to end: the architecture, the product decisions with the people who’ll use it, and the code. I’ve led a search team, an enterprise portal and a platform redesign. On the guided workflow, one factory is testing while we build, so feedback shapes what comes next.</p></section>
+
+    <section class="work" id="work">
       <h2>Earlier work</h2>
-      <div class="list">
-        <article><h3>Reverse logistics portal</h3><p>Led development of an enterprise portal for searching and editing reverse logistics data. It gives everyone, from executive leadership to factory engineers, a single source of truth.</p></article>
-        <article><h3>Failure analysis search</h3><p>Led the team that built a knowledge-based search across service requests, return authorizations and previous failure analyses.</p></article>
-        <article><h3>CI/CD platform on Kubernetes</h3><p>Designed and led the conversion of a monolithic CI/CD application to microservices. Set up OpenSearch logging for the servers that keep manufacturing running, and later migrated on-premises applications to Red Hat OpenShift.</p></article>
-        <article><h3>Deployment to isolated factory networks</h3><p>Built continuous deployment of Python packages to machines on isolated networks in factories worldwide. <strong>Production issues fell by over 80%</strong> compared with the previous solution.</p></article>
-        <article><h3>Wikimedia article recommendations</h3><p>Improved the recommendation pipeline during Google Summer of Code. <strong>Cut the time taken by two API endpoints by 50%.</strong></p></article>
-      </div>
+      <article><h3>Reverse logistics portal</h3><p>Led development of the enterprise portal for searching and editing reverse logistics data, used from executive leadership to the factory floor.</p><p class="fig"><b>One</b>source of truth</p></article>
+      <article><h3>Failure analysis search</h3><p>Led the team that built a knowledge-based search across service requests, return authorizations and previous failure analyses.</p><p class="fig"><b data-n="3">3</b>record types, one search</p></article>
+      <article><h3>Deployment to isolated factory networks</h3><p>Built continuous deployment of Python packages to machines on isolated networks in factories worldwide.</p><p class="fig"><b data-n="80" data-s="%+">80%+</b>fewer production issues</p></article>
+      <article><h3>CI/CD platform on Kubernetes</h3><p>Designed and led the move from a monolith to microservices. Set up OpenSearch logging for manufacturing servers, and later moved on-premises applications to OpenShift.</p><p class="fig"><b data-n="100" data-s="s">100s</b>of engineers’ code checked by my CI pipelines</p></article>
+      <article><h3>Wikimedia article recommendations</h3><p>Improved the recommendation pipeline and its results during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less time on two API endpoints</p></article>
     </section>
 
-    <section>
+    <section class="past" id="experience">
       <h2>Experience</h2>
       <ol class="jobs">
         <li><h3>Senior Software Engineer</h3><p>Cisco</p><span>Nov 2026 – present</span></li>
@@ -82,28 +91,29 @@
       </ol>
     </section>
 
-    <section>
-      <h2>Skills</h2>
-      <dl>
-        <div><dt>Languages and APIs</dt><dd>Python, Django, REST APIs</dd></div>
-        <div><dt>Platform</dt><dd>Kubernetes, OpenShift, Docker, Ansible</dd></div>
-        <div><dt>Delivery</dt><dd>Jenkins, Git, Pytest, SonarQube</dd></div>
-        <div><dt>Search and logging</dt><dd>Elasticsearch, OpenSearch, Logstash, Filebeat, Sensu</dd></div>
-      </dl>
-    </section>
-
-    <section>
-      <h2>Certifications</h2>
+    <section class="more">
+      <div><h2>Skills</h2>
+        <dl>
+          <div><dt>Languages and APIs</dt><dd>Python, Django, REST APIs</dd></div>
+          <div><dt>Platform</dt><dd>Kubernetes, OpenShift, Docker, Ansible</dd></div>
+          <div><dt>Delivery</dt><dd>Jenkins, Git, Pytest, SonarQube</dd></div>
+          <div><dt>Search and logging</dt><dd>Elasticsearch, OpenSearch, Logstash, Filebeat, Sensu</dd></div>
+        </dl></div>
+      <div><h2>Certifications</h2>
       <ol class="jobs">
         <li><h3>AI / ML Professional Certification</h3><p>Canvas Credentials (Badgr)</p><span>Dec 2022</span></li>
         <li><h3>Data Science @Cisco Green Belt</h3><p>Cisco</p><span>Oct 2021</span></li>
         <li><h3>Cisco Certified Interviewer Award</h3><p>SocialTalent</p><span>Oct 2021</span></li>
         <li><h3>ASU MCS Non-Degree Program Onboarding</h3><p>Coursera</p><span>Oct 2021</span></li>
         <li><h3>Distributed Systems and Developer Foundation Micro-Experience</h3><p>Crio.Do</p><span>Jan 2019</span></li>
-      </ol>
+      </ol></div>
     </section>
   </main>
 
-  <footer><p>The best way to reach me is on <a href="https://www.linkedin.com/in/meusmanmuhd">LinkedIn</a>.</p></footer>
+  <footer>
+    <h2>Get in touch</h2>
+    <p>LinkedIn is the best place to reach me.</p>
+    <p class="go"><a href="https://www.linkedin.com/in/meusmanmuhd">Message me on LinkedIn</a><a href="https://github.com/usmanmuhd">GitHub</a></p>
+  </footer>
 </body>
 </html>

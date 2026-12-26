@@ -2,4 +2,4 @@
 
 Portfolio of Muhammad Usman, live at https://usmanmuhd.github.io
 
-One HTML file and one stylesheet. No JavaScript, dependencies or build step. Edit `index.html` and push to `main`; GitHub Pages redeploys.
+Plain HTML and CSS, plus one script (`main.js`) with no dependencies or build step. The circuit board is drawn with WebGL2; without it, or with reduced motion, the page still reads normally. Edit and push to `main`; GitHub Pages redeploys.
