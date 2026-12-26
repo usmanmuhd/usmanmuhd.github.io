@@ -89,12 +89,12 @@ if (gl) {
         else for (let j = 0; j < 3; j++) b(x, y + .6 + j * .5, z, (3 - j * .55) * s, .42, (3 - j * .55) * s, j == 2 ? signal : white, j == 2 ? .8 : 0);
       }
     }),
-    build((b, p, t) => { // search: records from fifteen sources that don't line up, until they are captured the same way
+    build((b, p, t) => { // search: records from three sources (one per row, each its own colour) that don't line up, until they are captured the same way
       ground(b, 23, 16);
       const mess = 1 - ease(clamp((p - .55) / .35));
       for (let s = 0; s < 15; s++) for (let j = 0; j < 6; j++) {
         const r = rand[(s * 6 + j) % N], hit = r[3] > .72 ? Math.pow(.5 + .5 * Math.sin(t * (1 + r[0]) + r[1] * 40), 3) : 0, row = Math.pow(.5 + .5 * Math.sin(t * 1.3 - (s % 5) * .8 - j * .5), 6), g = mix(row * .9, hit, mess);
-        b((s % 5) * 4.3 - 8.6 + (r[0] - .5) * 1.7 * mess, .1 + j * (.5 + .16 * mess), (s / 5 | 0) * 4.7 - 4.7 + (r[1] - .5) * 1.5 * mess, mix(3, 1.7 + r[2] * 1.8, mess), .42, mix(2.6, 1.4 + r[0] * 1.6, mess), blend(r[1] > .55 ? white : stone, signal, clamp(g * 1.4)), g, (r[2] - .5) * 1.7 * mess);
+        b((s % 5) * 4.3 - 8.6 + (r[0] - .5) * 1.7 * mess, .1 + j * (.5 + .16 * mess), (s / 5 | 0) * 4.7 - 4.7 + (r[1] - .5) * 1.5 * mess, mix(3, 1.7 + r[2] * 1.8, mess), .42, mix(2.6, 1.4 + r[0] * 1.6, mess), blend(blend(r[1] > .55 ? white : stone, [white, green, stone][s / 5 | 0], mess), signal, clamp(g * 1.4)), g, (r[2] - .5) * 1.7 * mess);
       }
     }),
     build((b, p, t) => { // deployment: packages cross to isolated factories, each with its own local cache
@@ -110,7 +110,7 @@ if (gl) {
     })];
   const pins = [[], [['Unit to diagnose', o => [o[27][0], o[27][1] + 2.1, o[27][2]]], ['One record, many reports', () => [-8.4, 3.2, 5.6]]],
     [['Shared foundation', () => [1, -.3, 8.6]], ['One team’s part', () => [7, 4.4, -4.7]]],
-    [['15+ sources', () => [-8.6, 5, -4.7]]],
+    [['3 data sources', () => [-8.6, 5, -4.7]]],
     [['Isolated factory', () => [-10.5, 4.6, -6.5]], ['Local cache', () => [9.6, 2.7, 9.7]]]]
     .map(l => l.map(([text, at], n) => { const el = document.createElement('span'); el.className = n ? 'pin extra' : 'pin'; el.textContent = text; stage.append(el); return { el, at } }));
 
