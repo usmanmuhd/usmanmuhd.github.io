@@ -176,7 +176,7 @@ if (gl) {
     const e = ease(clamp(f)), c = cams[i].map((v, j) => mix(v, cams[Math.min(4, i + 1)][j], e)), asp = w / h;
     const yaw = c[0] + Math.sin(time * .17) * .06 + mx * .22, tilt = c[1] - my * .1, dist = c[2] * (small ? Math.max(1.15, .98 / asp) : Math.max(1, 1.58 / asp));
     const tgt = [0, c[3], 0], eye = [Math.sin(yaw) * Math.cos(tilt) * dist, tgt[1] + Math.sin(tilt) * dist, Math.cos(yaw) * Math.cos(tilt) * dist], z = 1 / Math.tan(.17), n = 10, far = 420;
-    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt)), sx = small ? 0 : mix(.5, .46, ease(clamp(at))), sy = small ? mix(.14, .47, ease(clamp(at))) : -.03;
+    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt)), sx = small ? 0 : mix(.5, .46, ease(clamp(at))), bar = document.querySelector('header').offsetHeight, sy = small ? mix(.2, .5 - bar / canvas.clientHeight, ease(clamp(at))) : -.03;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(main); gl.uniformMatrix4fv(mU('M'), false, M); gl.uniformMatrix4fv(mU('S'), false, S); gl.uniform2f(mU('shift'), sx, sy); gl.uniform3f(mU('L'), ...L); gl.uniform3f(mU('eye'), ...eye); gl.uniform1f(mU('night'), night); gl.uniform4fv(mU('lamp'), lamps.slice(0, 8).flat());
     gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, N);
@@ -187,7 +187,7 @@ if (gl) {
     pins.forEach((l, k) => l.forEach(({ el, at: where }) => {
       const show = clamp(1 - Math.abs(at - k) * 5); el.style.opacity = show; if (!show) return;
       const q = where(k == i ? A : B), v = [0, 1, 3].map(r => M[r] * q[0] + M[r + 4] * q[1] + M[r + 8] * q[2] + M[r + 12]), W = canvas.clientWidth, H = canvas.clientHeight, half = el.offsetWidth / 2 + 10;
-      const X = Math.min(W - half, Math.max(half, ((v[0] / v[2] + sx) * .5 + .5) * W)) + canvas.offsetLeft, Y = (.5 - (v[1] / v[2] + sy) * .5) * H + canvas.offsetTop;
+      const X = Math.min(W - half, Math.max(half, ((v[0] / v[2] + sx) * .5 + .5) * W)) + canvas.offsetLeft, Y = Math.max(bar + el.offsetHeight + 24, (.5 - (v[1] / v[2] + sy) * .5) * H + canvas.offsetTop); // never under the top bar
       el.style.transform = `translate(${X}px,${Y}px) translate(-50%,-100%) translateY(-14px)`;
     }));
   };
