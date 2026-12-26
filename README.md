@@ -2,7 +2,13 @@
 
 Portfolio of Muhammad Usman, live at https://usmanmuhd.github.io
 
-Plain HTML and CSS, with no build step. Edit `index.html` or `styles.css` and push to `main`; GitHub Pages redeploys automatically.
+Plain HTML, CSS and JavaScript, with no dependencies and no build step. Push to `main` and GitHub Pages redeploys.
+
+- `index.html`: all the content. Career stops are the `<li>` items in `.line`, newest first.
+- `styles.css`: layout, colours and CSS animation.
+- `main.js`: the scroll journey, parallax and counters. Each career stop also needs a station name in `names` and an illustration in `marks`.
+
+Visitors who prefer reduced motion, or press "Pause motion", get a static page with the career as a plain timeline.
 
 To preview locally:
 
