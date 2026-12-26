@@ -176,7 +176,7 @@ if (gl) {
     const e = ease(clamp(f)), c = cams[i].map((v, j) => mix(v, cams[Math.min(4, i + 1)][j], e)), asp = w / h;
     const yaw = c[0] + Math.sin(time * .17) * .06 + mx * .22, tilt = c[1] - my * .1, dist = c[2] * (small ? Math.max(1.15, .98 / asp) : Math.max(1, 1.58 / asp));
     const tgt = [0, c[3], 0], eye = [Math.sin(yaw) * Math.cos(tilt) * dist, tgt[1] + Math.sin(tilt) * dist, Math.cos(yaw) * Math.cos(tilt) * dist], z = 1 / Math.tan(.17), n = 10, far = 420;
-    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt)), sx = small ? 0 : mix(.5, .46, ease(clamp(at))), bar = document.querySelector('header').offsetHeight, sy = small ? mix(.2, .5 - bar / canvas.clientHeight, ease(clamp(at))) : -.03;
+    const M = mul([z / asp, 0, 0, 0, 0, z, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0], look(eye, tgt)), sx = small ? 0 : mix(.5, .46, ease(clamp(at))), bar = document.querySelector('header').offsetHeight + 12, sy = small ? mix(.2, .5 - bar / canvas.clientHeight, ease(clamp(at))) : -.03;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.useProgram(main); gl.uniformMatrix4fv(mU('M'), false, M); gl.uniformMatrix4fv(mU('S'), false, S); gl.uniform2f(mU('shift'), sx, sy); gl.uniform3f(mU('L'), ...L); gl.uniform3f(mU('eye'), ...eye); gl.uniform1f(mU('night'), night); gl.uniform4fv(mU('lamp'), lamps.slice(0, 8).flat());
     gl.drawArraysInstanced(gl.TRIANGLES, 0, mesh.length / 6, N);
