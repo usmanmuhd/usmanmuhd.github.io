@@ -45,28 +45,28 @@
 
       <section class="step long" data-k="1" id="workflow"><div>
         <h2>Failure analysis guided workflow</h2>
-        <p>When hardware comes back to Cisco, a factory has to find what failed. This system, now in pilot with a major factory, guides them through it. I defined the steps with experienced failure analysis engineers, who manage them with no code change.</p>
-        <p>Findings are recorded once, and reports are generated from that record for people to review. Next, I plan to add AI that reads test logs and suggests what to run.</p>
+        <p>I own the architecture, development and deployment of the system that guides factories in finding why returned hardware failed. It is now in pilot with a major factory.</p>
+        <p>I defined the process with experienced failure analysis engineers and made it configurable, so it can change without new code. Every finding is captured as structured data, which generates the reports and prepares the way for the AI log analysis I’m planning next.</p>
         <ul class="chips"><li>AWS</li><li>Amazon S3</li><li>Kubernetes</li></ul>
       </div></section>
 
       <section class="step" data-k="2"><div>
         <h2>Quality Portal</h2>
-        <p>Quality data in one place, replacing spreadsheets, an ageing application and several disconnected systems.</p>
-        <p>I built the foundation so each team can develop its own part without affecting the others. Around 20 developers and testers now build on it, and I still make the architecture decisions.</p>
+        <p>I architected the platform that brings quality data into one place, replacing spreadsheets, an ageing application and several disconnected systems.</p>
+        <p>Its microservices and micro-frontends let teams develop independently. Around 20 developers and testers now build on it, and I continue to make the architecture and scaling decisions.</p>
         <ul class="chips"><li>Microservices</li><li>Micro-frontends</li><li>SQL defined in YAML</li></ul>
       </div></section>
 
       <section class="step" data-k="3"><div>
         <h2>Failure analysis search</h2>
-        <p>I led a team of three that connected more than 15 data sources in one search.</p>
-        <p>It showed us that the data itself was too inconsistent to rely on. Better search couldn’t fix that. Capturing structured data at the source could, and that led to the guided workflow.</p>
+        <p>I led a team of three that brought more than 15 data sources into one search.</p>
+        <p>It exposed a deeper problem: the data was too inconsistent to rely on. That led me to architect the guided workflow, which captures structured data at the source.</p>
         <ul class="chips"><li>Elasticsearch</li></ul>
       </div></section>
 
       <section class="step" data-k="4"><div>
         <h2>Factory deployment</h2>
-        <p>Where it started: continuous deployment to factory machines on isolated networks, with unreliable connections and no tolerance for downtime. Local caches and services inside each factory kept it running. I later led its move from a monolith to microservices on Kubernetes.</p>
+        <p>I built continuous deployment for factory machines on isolated networks, with unreliable connections and no tolerance for downtime. I designed local caches and services to keep each factory running, then led the move from a monolith to microservices on Kubernetes.</p>
         <p class="fig"><b>80%+</b>fewer production issues than the previous solution</p>
         <ul class="chips"><li>Python</li><li>CI/CD</li></ul>
       </div></section>
@@ -77,8 +77,8 @@
 
     <section class="work" id="work">
       <h2>More work</h2>
-      <article><h3>Kubernetes migration</h3><p>Planned and carried out the move of more than 10 applications to Kubernetes, and set the target architecture for OpenShift.</p><p class="fig"><b data-n="10" data-s="x">10x</b>the load capacity, at 99.9% uptime</p></article>
-      <article><h3>Wikimedia article recommendations</h3><p>Improved Wikipedia’s article recommendation service during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less response time on two API endpoints</p></article>
+      <article><h3>Kubernetes migration</h3><p>I planned and delivered the move of more than 10 applications to Kubernetes, and set the target architecture for OpenShift.</p><p class="fig"><b data-n="10" data-s="x">10x</b>the load capacity, at 99.9% uptime</p></article>
+      <article><h3>Wikimedia article recommendations</h3><p>I halved the response time of two API endpoints in Wikipedia’s article recommendation service, during Google Summer of Code.</p><p class="fig"><b data-n="50" data-s="%">50%</b>less response time</p></article>
     </section>
 
     <section class="past" id="experience">
