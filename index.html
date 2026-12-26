@@ -12,9 +12,8 @@
   <link rel="canonical" href="https://usmanmuhd.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
-    // Animation is on unless the system or the visitor asks for less motion.
-    { let off = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      try { const s = localStorage.getItem('motion'); if (s) off = s === 'off' } catch {}
+    // Animation is on unless the visitor's system asks for less motion.
+    { const off = matchMedia('(prefers-reduced-motion:reduce)').matches;
       document.documentElement.classList.add('js', off ? 'still' : 'motion');
       // Light or dark follows the system until the visitor picks one.
       try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t } catch {} }
@@ -22,8 +21,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="main.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="main.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -113,7 +112,6 @@
     </section>
   </main>
 
-  <button id="motion" type="button"></button>
 
   <footer>
     <div class="end">

@@ -2,12 +2,6 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const motion = document.documentElement.classList.contains('motion');
 
-const toggle = $('#motion');
-toggle.innerHTML = `<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="${motion ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M5 2.5v11l8-5.5z'}"/></svg>`;
-toggle.title = motion ? 'Pause animation' : 'Play animation';
-toggle.setAttribute('aria-label', toggle.title);
-toggle.onclick = () => { try { localStorage.setItem('motion', motion ? 'off' : 'on') } catch {} location.reload() };
-
 /* ---------- Page: reveals, counters, scroll-lit paragraph ---------- */
 if (motion) {
   const seen = new IntersectionObserver(es => es.forEach(e => {

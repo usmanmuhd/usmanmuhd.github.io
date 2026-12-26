@@ -19,16 +19,15 @@ a{color:inherit}
 /* Top bar */
 header{position:fixed;inset:12px 0 auto;z-index:5;display:flex;align-items:center;gap:30px;width:min(780px,100% - 24px);height:60px;margin:0 auto;padding:0 10px 0 26px;border-radius:30px}
 :root:has(.stage[data-k="3"]){--glass:#2a423999;--rim:#ffffff1f;--shine:#ffffff40;--on:#f2f5f1;--rule:#e8eee924}
-header,#motion,#theme,#menu,.pin{color:var(--on,var(--ink));transition:background .6s,color .6s}
-header,#motion,.pin{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 10px 30px #06120e2b}
+header,#theme,#menu,.pin{color:var(--on,var(--ink));transition:background .6s,color .6s}
+header,.pin{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 0 0 1px var(--rim),inset 0 1px 0 var(--shine),0 10px 30px #06120e2b}
 header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px;font-weight:500}
 nav{display:flex;gap:30px}nav a:hover{color:var(--fig)}
 .name{font-weight:700!important;letter-spacing:-.015em;margin-right:auto}
-#theme,#motion,#menu{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer;background:none}
+#theme,#menu{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;cursor:pointer;background:none}
 #menu{display:none}
-@media(hover:hover){#theme:hover,#motion:hover{color:var(--fig)}}
-#motion{background:var(--glass);position:fixed;right:calc(var(--pad) - 12px);bottom:16px;z-index:5;border-radius:50%}
-html:not(.js) :is(#motion,#theme,#menu){display:none}
+@media(hover:hover){#theme:hover{color:var(--fig)}}
+html:not(.js) :is(#theme,#menu){display:none}
 
 /* The model: full-width ground that changes with each project, the story scrolls over it */
 [data-k]{--panel:light-dark(#dfe3dc,#0e1b17);--ti:var(--ink);--ts:light-dark(#3f524b,#b3c4bb)}
@@ -100,7 +99,7 @@ footer .go a:hover{background:#f7f8f5;border-color:#f7f8f5}
   .step>div::before{content:"";position:absolute;inset:calc(var(--cut,45%) - 26px) calc(-1*var(--pad)) 0;z-index:-1;background:linear-gradient(#0000,var(--panel) 40px);opacity:1!important;transform:none!important}
   .step>div:not(.on)::before{opacity:0!important}
   h1{font-size:clamp(32px,9.3vw,62px);line-height:1}.step.hero p{margin-top:16px}
-  .step p{margin-top:12px;font-size:16px;line-height:1.48}.step h2{font-size:33px}.step .chips{margin-top:14px;padding-right:52px}.go{margin-top:20px!important}
+  .step p{margin-top:12px;font-size:16px;line-height:1.48}.step h2{font-size:33px}.step .chips{margin-top:14px}.go{margin-top:20px!important}
   .step .fig b{font-size:54px}.pin{font-size:13px}.pin.extra{display:none}
   .past,.work{grid-template-columns:minmax(0,1fr)}
 }
