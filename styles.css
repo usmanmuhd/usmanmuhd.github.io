@@ -86,6 +86,7 @@ dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24
 footer{background:var(--hot);color:#10211c;--ink:#10211c;--bg:#f7f8f5;padding:clamp(70px,9vw,140px) var(--pad)}
 footer h2{font-size:clamp(52px,9.4vw,150px);letter-spacing:-.055em;line-height:.92}
 footer p{margin-top:22px;font-size:clamp(18px,1.5vw,22px)}
+footer .aside{margin-top:36px;font-size:17px}footer .aside a{display:inline-block;padding:8px 0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 footer .go a:hover{background:#f7f8f5;border-color:#f7f8f5}
 
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--bg)}}
